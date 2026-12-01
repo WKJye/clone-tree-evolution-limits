@@ -1,5 +1,7 @@
 # Balance Laws for Growing Clone Trees at a Population Hitting Time
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727101.svg)](https://doi.org/10.5281/zenodo.24727101)
+
 **KJye Wang · Technical report, version 0.1**
 
 [Paper](manuscript/manuscript.pdf) · [Proof and formalization register](verification/theorem_mapping.md) · [Source revision and editorial scope](verification/provenance.md) · [Related work](verification/literature.md)
@@ -26,3 +28,5 @@ To build and audit the formal components, run `cd formalization && sh verify.sh`
 ## Archive and rights
 
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Balance Laws for Growing Clone Trees at a Population Hitting Time* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727101) · [All versions](https://doi.org/10.5281/zenodo.24727100) · [Archived files](https://zenodo.org/records/24727101)
