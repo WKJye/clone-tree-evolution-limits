@@ -1,0 +1,28 @@
+\section{Neutral birth and fixed marking}
+Start with one individual. All individuals have the same positive birth rate, there are no deaths, and each birth edge is marked independently with probability $p\in(0,1]$. Label individuals in birth order. The exponential races give independent uniform parent choices on the current population. Contracting unmarked edges in this random recursive tree produces the clone genealogy.
+\begin{theorem}\label{th:pure}
+For every $s>0$, $\E J^s\to0$, and $\E J\le C_p/\log\log N$ for all sufficiently large $N$, with $C_p$ depending only on the fixed parameter $p$. The same moment limits hold conditional on $D>0$. Nevertheless $\Prb(J=0)\to0$.
+\end{theorem}
+\begin{proof}
+Let $L_i$ be the depth of individual $i$ and $A_i$ its number of marked ancestors (marked edges on the path). Double counting gives $D=\sum_i A_i$. The generating function $G_i(z)=\E z^{L_i}$ obeys $G_1=1$ and $G_{i+1}(z)=(1+(z-1)/i)G_i(z)$, by averaging over the parent. Thus $\E L_i=H_{i-1}$ and $\Var L_i\le H_{i-1}$ for harmonic numbers $H_j$. For a uniform independent label $U$, averaging $\log^2(N/i)$ costs at most $\int_0^1\log^2(1/x)\,dx=2$. Binomial thinning on its path gives $\E(A_U-p\log N)^2=O_{p}(\log N)$. Conditional Jensen now implies $\E(D/(N\log N)-p)^2=O_{p}(1/\log N)$.
+
+Set $f(x)=x\log x$, $f(0)=0$. Summing $D_v H_v=f(D_v)-\sum_w f(S_w)$ over the tree telescopes to at most $N\log N$, since $f$ is nondecreasing on the nonnegative integers. Thus the numerator from $k_v\ge K$ is at most $N\log N/\log K$. For an individual born at $i$, let $R_i$ be its final descendant count including itself and $X_i$ its number of personally produced marked children. With current count $r$ at size $n$, growth probability is $r/n$, whence $\E[R_i(R_i+1)]=2N(N+1)/(i(i+1))$. The independent parent and mark choices give
+\[
+ \Prb(X_i<K)\le \min(1,e^K(i/N)^c),\qquad c=p(1-e^{-1}).
+\]
+Indeed apply the exponential moment at $-1$ to the sum of independent indicators of means $p/(j-1)$, $i<j\le N$. Every clone founder with fewer than $K$ clone children has $X_i<K$ and descendant count at most $R_i$. Cauchy--Schwarz bounds the expected contribution of these vertices by
+\[
+ \sqrt2 N\sum_{i=1}^N i^{-1}\min(1,e^{K/2}(i/N)^{c/2})\le C_p N(K+1).
+\]
+Split at $\log(N/i)=2K/c$ and use $(i/N)^{c/4}$ on the older side. Chebyshev bounds the probability $D<pN\log N/2$ by $C_p/\log N$. Else divide the two numerator bounds by $pN\log N/2$. Taking $K=\max(2,\lfloor\sqrt{\log N}\rfloor)$ gives the rate. Boundedness and Markov's inequality prove the moment assertions, including the conditional one since $\Prb(D=0)=(1-p)^{N-1}$. The root individual's direct marked births have independent indicators with divergent sum of probabilities $\sum_{j\ge2}p/(j-1)$. Almost surely at least two such children eventually persist forever, giving strictly positive root entropy.
+\end{proof}
+\begin{proposition}
+Put $q=1-p$, $z_1=0$ and $w_2=1$. Then
+\[
+ z_j=qz_{j-1}+pw_j,\qquad w_{j+1}=(q+p/j)w_j,\qquad
+ \Prb(J=0)=q^{N-1}+z_N.
+\]
+\end{proposition}
+\begin{proof}
+The positive-denominator zero event says that all marked labels form a nonempty ancestor chain. If the new birth is unmarked a previous chain persists. For a marked birth at $j$ all previous marks must lie on its path. Of the $j-2$ previous candidate labels exactly $L_j-1$ lie there, giving $w_j=\E q^{j-1-L_j}$. The product formula for $G_j$ gives the recursion for $q>0$ and polynomial continuity extends it to $q=0$. Add the no-mark event. Only two stored scalars and $O(N)$ arithmetic operations are required.
+\end{proof}

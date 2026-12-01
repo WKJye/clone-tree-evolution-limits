@@ -1,0 +1,26 @@
+\section{Finite computation and two-lineage examples}
+At finite $N$, given a clone with count $x$ of type $i$, its event probabilities are its clonal, mutant and death rates times $x/R$, where $R=\sum_i Z_i(b_i+d_i)$. Sorting siblings preserves class transition probabilities by permutation symmetry. With positive death rates the finite type-count chain below $N$ has a uniform positive probability of extinction within $N-1$ events. Hence the Dirichlet equations with boundary values zero and one have a unique solution, giving the hitting probability $h_N$. If $w$ is the mass of an event among successful histories counted through $L$ events and $v$ the total success mass counted, its conditional probability lies in $[w,w+h_N-v]/h_N$ for $h_N>0$. Allocate the missed success mass wholly outside or inside the event. The same argument handles any reward between zero and one. Pure birth is exact at $L=N-1$. With death the tree can acquire arbitrarily long unary chains even below fixed $N$.
+
+For the fixed-rate constant, stop at extinction or $K$ individuals, giving time $T_K$. Put $M_t=e^{-rt}Z(t)h$ and let $\ell_K$ be the founder's local score at that time, zero at extinction. Then
+\[
+ j_K=\frac{\sum_i(\pi B)_i\E_i[M_{T_K}\ell_K]}{\pi Bh}\ \longrightarrow j .
+\]
+The local limit in Theorem~\ref{th:fixed} implies that $M_{T_K}\ell_K$ tends to $W_iH_i$ on survival and is eventually zero on extinction. The fourth-moment envelope permits dominated convergence. Finite enclosures of $j_K$ certify the individual terms.
+
+For a two-leaf tree with shares $x,1-x$, the pair score reduces to $b(x)=4x(1-x)$, $F=1$ and $C=b$ in the interior. Give $x$ the Wright--Fisher generator $\tfrac12x(1-x)\partial^2+[\eta(1-2x)/2+\gamma x(1-x)(1-2x)]\partial$. The chain rule gives the score generator
+\[
+ 2b(1-b)\partial^2+[2\eta-(1+2\eta)b+\gamma b(1-b)]\partial .
+\]
+When $\eta>1$, the speed density for $x$ is proportional to $[x(1-x)]^{\eta-1}\exp(2\gamma x(1-x))$ by integration of twice the drift divided by the variance and division by the variance. Summing both inverse Jacobians yields stationary density proportional to $b^{\eta-1}(1-b)^{-1/2}e^{\gamma b/2}$. Differentiation gives $\partial_\gamma\E b=\Var(b)/2$. With $\eta=\gamma=0$ the expected score is $b(x_0)e^{-t}$, including absorption. Along a single chain every pair is comparable and the branching fraction stays zero. An initially singleton lineage that divides its mass equally at every binary split has $B_\star=F=C=1$ after its first split, by induction on conserved subtree masses. Thus different subsequent split rates can have identical score processes.
+
+\section*{Scope and verification}
+A full classification of reducible models and a general limit for time-length edges at fixed marking remain open here. The finite examples use prescribed probability models. The accompanying proof register distinguishes the formal neutral moment theorem from the written branching-process and random-boundary proofs. AI assistance contributed to mathematical exploration, software, formalization, English drafting and verification. Independent human specialist review has not been recorded.
+\begin{thebibliography}{9}
+\bibitem{lemant} J. Lemant, C. Le Sueur, V. Manojlovi\'c and R. Noble, Robust, universal tree balance indices, \emph{Systematic Biology} 71 (2022), 1210--1224. \href{https://doi.org/10.1093/sysbio/syac027}{doi:10.1093/sysbio/syac027}.
+\bibitem{noble} R. Noble et al., Spatial structure governs the mode of tumour evolution, \emph{Nature Ecology \& Evolution} (2022). \href{https://doi.org/10.1038/s41559-021-01615-9}{doi:10.1038/s41559-021-01615-9}.
+\bibitem{verity} R. Noble and K. Verity, A new universal system of tree shape indices, bioRxiv, version 4 (2024). \href{https://doi.org/10.1101/2023.07.17.549219}{doi:10.1101/2023.07.17.549219}.
+\bibitem{cheek} D. Cheek and T. Antal, Mutation frequencies in a birth-death branching process, \emph{Annals of Applied Probability} (2018). \href{https://doi.org/10.1214/18-AAP1413}{doi:10.1214/18-AAP1413}.
+\bibitem{georgii} H.-O. Georgii and E. Baake, Supercritical multitype branching processes: the ancestral types of typical individuals, \emph{Advances in Applied Probability} (2003). \href{https://arxiv.org/abs/math/0302049}{arXiv:math/0302049}.
+\bibitem{grubel} R. Gr\"ubel and I. Michailow, Random recursive trees: a boundary theory approach. \href{https://arxiv.org/abs/1406.7614}{arXiv:1406.7614} (2014).
+\bibitem{pitman} J. Pitman, \emph{Combinatorial stochastic processes}, Lecture Notes in Mathematics 1875, Springer (2006).
+\end{thebibliography}

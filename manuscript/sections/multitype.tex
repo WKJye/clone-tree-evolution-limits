@@ -1,0 +1,41 @@
+\section{Fixed rates with positive deaths}
+Let $Z(t)$ be the row vector of counts in finitely many types. A type $i$ individual has clonal birth rate $c_i\ge0$, death rate $d_i>0$, and rate $B_{ij}\ge0$ of founding a new clone of type $j$. Assume each row of $B$ has positive sum, all rates are finite, and $A=\operatorname{diag}(c_i-d_i)+B$ is irreducible with Perron root $r>0$. Normalize positive left and right eigenvectors by $\pi\mathbf1=\pi h=1$. For a type $i$ founder write $W_i=\lim e^{-rt}|Z(t)|$. Direct mutant children born at ages $\sigma_l$ give discounted limiting family masses $V_l=e^{-r\sigma_l}W_{j_l}^{(l)}$. Let $K_i$ count the positive $V_l$, possibly infinitely many. If $2\le K_i<\infty$ put $H_i=H((V_l/\sum V_l)_{V_l>0})/\log K_i$, otherwise put $H_i=0$. Set $g_i=\E W_iH_i$, $a_i=\E[W_i\ind_{\{K_i=1\}}]$ and $\kappa=\pi Bh$.
+\begin{theorem}\label{th:fixed}
+On survival, along real time almost surely, and conditional on $\tau_N<\infty$ in probability as $N\to\infty$,
+\[
+ (J,J_c,J_+,Q)\ \longrightarrow\
+ (j,j,j+\pi Ba/\kappa,\exp(r/\kappa)),\qquad j=\pi Bg/\kappa.
+\]
+Here $0<j<1$ and $\pi Ba>0$. All positive moments of the first three scores converge under the hitting condition.
+\end{theorem}
+\begin{proof}
+The finite-type continuous-time branching theorem \cite[Thm.~2.1]{georgii} gives $e^{-rt}Z(t)\to W_i\pi$ almost surely. Offspring per event are bounded, so its logarithmic moment hypothesis holds and $W_i>0$ precisely on survival up to null sets. The nonnegative martingale $e^{-rt}Zh$ has bounded fourth moments: for $x=Zh$ the drift is $rx$, jump sizes are bounded, and total jump rate is at most a constant times $x$. For $k=2,3,4$ the generator of $x^k$ is bounded by $krx^k+C_kx^{k-1}$ on nonzero states. Integrate after multiplying by $e^{-krt}$ and induct on $k$. A Yule bound justifies localization. Hence $\E W_i=h_i$ and Doob's inequality gives an $L^4$ envelope for $\sup_t e^{-rt}|Z(t)|$.
+
+The exclusive founder clone grows with mean $\exp((c_i-d_i)t)$. Given its trajectory, its directly founded families have conditional Poisson intensity equal to that trajectory times row $B_i$. Finite disjoint subfamilies show $\sum_l V_l\le W_i$. By Tonelli and $(r-c_i+d_i)h_i=(Bh)_i>0$ the two sides have equal expectations. Each discounted child mass converges coordinatewise, and their total is squeezed between any finite partial limit and $W_i$. This gives $\ell^1$ convergence. With finitely many direct births, eventual positive children are exactly the permanent survivors. With infinitely many births, independence and a uniform positive lower bound on survival give infinitely many permanent children. For any $\epsilon>0$ choose a finite prefix of length $K$ carrying all but $\epsilon$ of the mass eventually (increase $K$ if needed). Grouping entropy bounds normalized entropy by $(\log 2+\log K)/\log k_v+\epsilon$. Thus discounted local descendant mass and its entropy-weighted version tend to $W_i$ and $W_iH_i$. The conservative correction has the same limit, since $D_v/S_v\to1$ on survival. The unary correction has limit $W_i\ind_{\{K_i=1\}}$.
+
+We justify summation of these limits over dependent clones. Denote any of the preceding local rewards at age $t$ by $F(t)$ and its discounted limit by $F^\infty$ with type means $f_i$. From one type $i$ individual group all marked births in its first unit of time, including nested ones, into
+\[
+ U_i(t)=e^{-rt}\!\sum_{\sigma_v<1,\;\sigma_v\le t}F_v(t-\sigma_v),\quad
+ U_i^\infty=\sum_{\sigma_v<1} e^{-r\sigma_v}F_v^\infty .
+\]
+This finite sum converges almost surely. Its supremum is bounded by the number of births in the first unit times $\sup_t e^{-rt}|Z(t)|$, with finite second moment by Cauchy--Schwarz and the Yule fourth moment. Thus $\E R_{i,L}\downarrow0$ for $R_{i,L}=\sup_{t\ge L}|U_i(t)-U_i^\infty|$. Cut the individual genealogy at integer $k$. For any of $Y=U^\infty,\sup U,R_L$, the future families of the living cells are conditionally independent, and
+\[
+ e^{-rk}\sum_{x\text{ alive at }k}Y^{(x)}\ \longrightarrow\
+ W\sum_i\pi_i\E_iY\quad\text{a.s.}
+\]
+The conditional mean has the stated limit; the centered second moment is $O(e^{-2rk}\E|Z(k)|)=O(e^{-rk})$, summable. After division by $t$, summing these block contributions for $0\le k\le\lfloor t\rfloor$ incurs vanishing error from the founder and the last $L+1$ blocks. On older blocks the Ces\`aro mean of the errors has limsup at most $W\sum\pi_i\E R_{i,L}$. Let $L\to\infty$. Finally the mean compensated birth rate gives
+\[
+ \sum_i\pi_i\E U_i^\infty=\int_0^1e^{-rs}\pi e^{sA}Bf\,ds=\pi Bf.
+\]
+Thus $\sum F_v/(t e^{rt})\to W\pi Bf$. The respective choices $f=h,g,g,a$ give the first three limits. There is positive probability of exactly two mutant births followed by death with both children surviving, and positive probability of exactly one such birth followed by death and child survival. These events give $0<g_i<h_i$ and $a_i>0$.
+
+For the fourth limit put $n=|Z(t)|$. Telescoping gives $\sum_vD_vH_v=n\log n-\sum_v[f_0(S_v)-f_0(D_v)]$, with $f_0(x)=x\log x$ and each defect between zero and $x_v(1+\log S_v)$. We show $\sum x_v\log S_v=o(nt)$ on survival. At $m=\lfloor t\rfloor$, clones founded before $m-L$ have total exclusive mass bounded by the sum over individuals alive at $m-L$ of their maxima of clonal descendants at ages $[L,L+1]$. The mean per individual of type $i$ is bounded by $C e^{(c_i-d_i)L}$ by conditioning at age $L$ and a unit-time Yule bound. For fixed $L$ the second moments are finite, so the preceding conditional-variance argument bounds the limiting fraction of old exclusive mass by $C'\exp[-(r-\max_i(c_i-d_i))L]$. Younger subtrees lie within single post-cut families of age $\le L+1$. Their maxima have a Yule exponential tail. The union bound over $\E|Z(m-L)|=O(e^{rm})$ shows that the probability any exceeds $e^{\epsilon m}$ is summable. Thus their maximal log size divided by $t$ vanishes. For old clones use $\log n/t\to r$, then let $L\to\infty$. Consequently $\sum D_vH_v/(nt)\to r$ while $D/(nt)\to\kappa$.
+
+On survival the path hits every $N$ and $\tau_N\to\infty$. On extinction the finite lifetime has finite maximal size. Hence success events decrease to survival almost surely. Restriction to the successful paths that later die has vanishing probability. This transfers all limits to the hitting experiment, and boundedness transfers moments of the first three coordinates.
+\end{proof}
+\begin{corollary}
+A reducible positive-death example has limiting law $(13/15)\delta_{j_A}+(2/15)\delta_{j_B}$ with $j_B<j_A$.
+\end{corollary}
+\begin{proof}
+Give an entry individual death rate one and two independent immigration rates one. Each birth starts a new clone. Its two closed classes have $(b,d)=(2,1)$ and $(1,7/8)$, respectively. In a closed class, $r=b-d$ and $\E[WH_{\rm nat}]=r/b$, where $H_{\rm nat}$ is the unnormalized split entropy. Indeed, expand $W\log W-\sum V_l\log V_l$. The terms involving $\E W\log W$ cancel since $b\int e^{-(d+r)s}ds=1$, leaving $rb\int se^{-(d+r)s}ds=r/b$. Thus $j_B\le1/(8\log2)$. In class $A$, given the root lifetime $t$, surviving births form a unit-rate Poisson process with independent surviving $W_l$ of mean two. Its marked generating function integrates to $\E[Wz^K]=2z[(2-z)^{-1}-(3-z)^{-1}]$. Hence $\E[WH_{\rm nat};K>8]\le2\sum_{k\ge9}k2^{-k}=5/64$. Dividing the remaining contribution by $\log8$ gives $j_A\ge9/(64\log2)>j_B$. Conditional on entry lifetime $T$, permanent arrivals have Poisson means $T/2,T/8$. The probability of any $A$ is $1-1/(1+1/2)$; the probability of only $B$ is $1/(1+1/2)-1/(1+1/2+1/8)$. Normalize by their sum. Only finitely many families enter and the fastest surviving rate dominates on the $te^{rt}$ scale; the entry vertex contributes only $O(e^{rt})$. Apply the hitting argument above.
+\end{proof}

@@ -1,0 +1,24 @@
+ExtensionEvolution: 20 theorems
+ExtensionLineage: 31 theorems
+ExtensionRecursiveMoments: 45 theorems
+ExtensionRecursiveChildren: 44 theorems
+Broom.Model: 8 theorems
+Broom.Tree: 60 theorems
+WeightedBroom: 63 theorems
+ExtensionExtrema: 92 theorems
+ExtensionCloneEntropy: 27 theorems
+ExtensionMatching: 154 theorems
+ExtensionCloneLimit: 54 theorems
+ExtensionCloneBirth: 62 theorems
+ExtensionEventClock: 14 theorems
+ExtensionRareAges: 6 theorems
+ExtensionRareTransfer: 5 theorems
+ExtensionPoissonStars: 19 theorems
+ExtensionNeutralRare: 7 theorems
+ExtensionReducible: 13 theorems
+ExtensionConditionalHit: 2 theorems
+ExtensionFiniteTypes: 8 theorems
+ExtensionInference: 45 theorems
+ExtensionInferenceCalibration: 32 theorems
+ExtensionObserved: 19 theorems
+830 theorems across 23 mathematical modules passed the axiom audit.

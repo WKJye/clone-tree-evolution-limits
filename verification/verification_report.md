@@ -1,0 +1,5 @@
+# Verification of version 0.1
+
+The release reran the finite checks from the committed source revision. The E06 driver compared 18 labelled-history laws, nine birth/death interchanges, three selection laws and six convolution rows; it also checked unary nodes and sampling examples. E06-1 compared twelve labelled-cell tree laws and six discounted-root laws, including the reducible mixture. E06-6 checked 600 equal-edge trees, twelve length/weight configurations, twelve selective birth laws, twelve clock integrals and 250 pair bounds. E06-07 checked the finite distance examples, including length-scale behavior. The rare-star program checked 30 stars using exact rational arithmetic. The fixed-mark boundary program compared a seeded Monte Carlo estimate against the theoretical mean at marking probability one; this is a numerical diagnostic. [Rare-star calculation](../certificates/rare-star.txt) · [Boundary diagnostic](../certificates/neutral-boundary.txt)
+
+The manuscript was compiled with Tectonic. The formal modules were built with the pinned Lean toolchain. [Formal audit](formal-audit.md) · [Mapping and mathematical coverage](theorem_mapping.md)

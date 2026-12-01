@@ -1,0 +1,18 @@
+# Proof and formalization register
+
+The source locators refer to the pinned revision in the provenance record. The English proofs are in the manuscript. Numbers are section numbers.
+
+| Section and result | Committed proof | Lean declarations or evidence | Status and scope |
+|---|---|---|---|
+| 2. Fixed-probability limit, real moments, rate | E06/固定突变率下的平衡度.md, §§1–4 | ExtensionCloneLimit.history_score_tail_tends_zero, history_score_moments_tend_zero, history_loglog_rate, history_conditional_moments (namespace Research.Evolution) | Proved on the actual finite uniform-parent marked histories. The continuous-time exponential race gives that discrete experiment. The manuscript gives its denominator and degree estimates. |
+| 2. Finite atom | Same proof, Theorem 2 | ExtensionCloneBirth.full_tree_zero_atom, full_mark_zero and no_mark_probability; E06/verify.py | Tree-score zero atom and no-mark probability. The English proof derives the two-scalar recurrence. |
+| 3. Positive-death limit, joint comparison and strictness | E06-1/固定突变率与正死亡的多型极限.md; E06-6/README.md §§1–2 | ExtensionObserved.total_entropy_identity in ExtensionExtrema.CloneTree; external multitype branching theorem of Georgii and Baake | The entropy identity is formal. The single-family convergence, random blocks, time-uniform averaging, unary mass and effective-outdegree limit are written probabilistic proofs. |
+| 3. Reducible law | Same E06-1 proof §5 | ExtensionReducible.entry_mixture, explicit_weights, separated_constants, family_ratio; ExtensionConditionalHit.first_hit_test | Lean proves the mixture algebra and transfer given its path assumptions. Their process-specific verification is written. |
+| 4. Rare multitype star, extension to marked families | E06-1/罕见突变与异质存活分支.md; E06/罕见突变下的极限分布.md | ExtensionRareAges.intensity_l1, fixed_level_gap; ExtensionRareTransfer.path_log_ratio, entropy_correction; ExtensionPoissonStars.zero_atom, positive_variance_about; ExtensionNeutralRare.neutral_mixture | The named substeps have formal proofs. Coupling the actual forest up to the population stopping time, and its convergence in total variation, use the English proof. The earlier family laws of Cheek and Antal are referenced. |
+| 4. Finite pure birth and sampling | E06/罕见突变下的极限分布.md; E06-6/README.md §3 | E06/rare_moments.py and E06-1/rare_check.py | Written coupling on log population size and conditional hypergeometric thinning. Harmonic neutral mark probabilities have separate algebraic support in Lean. |
+| 5. Rare pair scores and atoms | E06-07/罕见突变的首达分布.md | E06-07/rare_star.py | Written proof on the star, with certified truncation quantities and rational checks on finite examples. |
+| 5. Fixed-mutation random boundary, support, density and mean | E06-07/固定突变概率的中性极限.md | E06-07/neutral_boundary.py; recursive-tree boundary of Grübel and Michailow | Written proofs. Computation illustrates the mean and does not certify the distributional limits. |
+| 6. Finite recursion and root approximation | E06-1/有限递推与极限常数的计算.md; E06/README.md | ExtensionFiniteTypes.hitting_bounds, tilted_normalized, tilted_path; E06 and E06-1 verification drivers | Conditional bounds and finite algebra have Lean declarations. The endpoint experiment and numerical solvers also have independent finite checks. |
+| 6. Two-lineage diffusion and path examples | E06-07/共存与谱系更替.md | Calculus in §6; mechanisms.py describes a separate finite-state illustration | Written proof. The deterministic definition of the pair score originates in E07-2. |
+
+For unambiguous file paths prepend `formalization/` to each Lean module name, or `computation/` to each program path. Module labels above identify files; the original namespaces are retained. See the [axiom audit](formal-audit.md).

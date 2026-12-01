@@ -1,0 +1,33 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.65in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={KJye Wang},pdftitle={Balance Laws for Growing Clone Trees at a Population Hitting Time}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}\newcommand{\ind}{\mathbf1}
+\newcommand{\Pois}{\operatorname{Pois}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tv}{\mathrm{TV}}\newcommand{\law}{\mathcal L}
+\title{Balance Laws for Growing Clone Trees at a Population Hitting Time}
+\makeatletter\let\oldsetauthors\@setauthors\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\oldsetauthors\endgroup}\makeatother
+\author{KJye Wang}
+\date{Technical report, version 0.1}
+\begin{document}
+\begin{abstract}
+We study weighted clone trees when a branching population first reaches a prescribed size. In a neutral pure-birth model with a fixed marking probability, the entropy balance tends to zero in every positive moment, even as its atom at zero disappears. With finitely many communicating types and positive death rates, the same balance instead converges to an explicit ratio of branching expectations. In the rare-mark regime a forest of marked families gives a total-variation limit. We derive the corresponding laws for conservative balance, effective outdegree and a distance-weighted measure of branching. The distance-weighted score has a nondegenerate limit under fixed neutral marking, and a different scale at rare marking. All limits specify the endpoint and the treatment of surviving ancestors.
+\end{abstract}
+\maketitle
+\section{Population, tree and scores}
+A clone here is a label inherited along unmarked births. A marked birth starts a new label even if its type is unchanged. A parent persists at birth. At the first time $\tau_N$ that the number of living individuals reaches $N$, keep each clone that has a living descendant or living member, with its exclusive count $x_v$. This leaves zero-weight ancestors and unary vertices in the genealogy. Write $S_v$ for total subtree count, $D_v=S_v-x_v$, and $k_v$ for the number of children with positive subtree count. Write $D=\sum_v D_v$. If $k_v>0$, the child proportions are $p_w=S_w/D_v$. Put $H_v=-\sum p_w\log p_w$ and $e_v=H_v/\log k_v$ for $k_v\ge2$, otherwise $e_v=H_v=0$. All logarithms are natural. The Lemant score is $J=\sum D_ve_v/D$, with value zero for $D=0$. Its conservative variant $J_c$ inserts $D_v/S_v$ in each summand. Entropy-based balance and its application to clone trees predate this work \cite{lemant,noble}. Results for independently generated leaf trees do not describe this hitting experiment: the counts and genealogy arise together.
+
+For unit edges, the node-wise balance of Noble and Verity \cite{verity} is $J_+=J+\sum D_v\ind_{\{k_v=1\}}/D$ and their effective outdegree is $Q=\exp(\sum D_vH_v/D)$. On a singleton put $(J,J_c,J_+,Q)=(0,0,1,0)$. We use these definitions to compare three stochastic regimes. The population limits, recursive-tree boundary and Poisson family-size ingredients are classical \cite{georgii,cheek,grubel,pitman}. The results here concern the resulting weighted-tree functionals, with their prescribed stopping and normalization conventions.
+\input{sections/pure}
+\input{sections/multitype}
+\input{sections/rare}
+\input{sections/boundary}
+\input{sections/end}
+\end{document}

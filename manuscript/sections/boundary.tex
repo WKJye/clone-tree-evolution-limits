@@ -1,0 +1,51 @@
+\section{Two-point branching scores}
+Normalize the exclusive masses to probabilities $p_x$. For $x\ne y$ use the reference-point kernel $K_z(x,y)=2d(x,y)/(d(x,y)+d(x,z)+d(y,z))$ and put it equal to zero for $x=y$. Let $w_{xy}=p_xp_y\E_z K_z(x,y)$ for unordered pairs ($z$ is independent). For incomparable $x,y$ put $\beta_{xy}=4ab/(a+b)^2$ where $a,b$ are the total masses of their distinct child branches at the common ancestor. For comparable pairs set $\beta_{xy}=0$. Write $W=\sum w_{xy}$, $W_s=\sum_{x\parallel y}w_{xy}$ and $V=\sum w_{xy}\beta_{xy}$. The project statistic is $B_\star=V/W$, its branching fraction $F=W_s/W$, and its conditional balance $C=V/W_s$. Empty quotients for $B_\star,F$ are set to zero and for $C$ to an isolated symbol $\bot$. These definitions and their deterministic robustness properties belong to the companion pruning study (P07); here we determine their laws under growth. For independent $X,Y,Z$, the three cyclic kernel values sum to two unless all samples coincide, when the sum is zero. Hence $W=(1-\sum p_x^3)/3$.
+
+\begin{theorem}
+In the pure-birth rare-mark model of Proposition~\ref{th:yule}, at $n=\lfloor tN\rfloor$, $0<t\le1$, set $\mu=t\lambda$. Draw $M\sim\Pois(\mu)$ and iid $Y_i\sim q_a$. Write $s=\sum Y_i$, $h=\sum_{i<j}Y_iY_j$, $g=\sum_{i<j}Y_iY_j\,4Y_iY_j/(Y_i+Y_j)^2$. Then
+\[
+ (n B_\star,nF,C)\ \Rightarrow\
+ \begin{cases}(g/s,h/s,g/h),&M\ge2,\\ (0,0,\bot),&M\le1.\end{cases}
+\]
+This holds for arbitrary positive edge lengths. At known $t$, the zero-branch and full-conditional-balance atoms identify $\lambda$ and $a$.
+\end{theorem}
+\begin{proof}
+On a star of fixed counts the root mass is $1-s/n$. For separate leaves the kernel anchored at the root is one, so $n^2W_s\to h$, $n^2V\to g$, uniformly in the lengths. The formula for $W$ gives $nW\to s$ if $s>0$. Truncation and Proposition~\ref{th:yule} give the claim. The atoms are $e^{-\mu}(1+\mu)$ and $e^{-\mu}\sum_k(\exp(\mu q_a(k))-1-\mu q_a(k))$. Indeed full score needs at least two equal-sized families, all of the same size. The first atom decreases strictly in $\mu$. For $a_1<a_2$, mixing geometrical variables with parameters $U^{a_i}$ shows that all partial sums of $v_k=q_{a_1}(k)$ strictly exceed those of $w_k=q_{a_2}(k)$. Both sequences decrease strictly. For $\phi(x)=e^{\mu x}-1-\mu x$, convexity and summation by parts give
+\[
+ \sum_k(\phi(v_k)-\phi(w_k))\ge
+ \sum_k[\phi'(w_k)-\phi'(w_{k+1})]\sum_{j\le k}(v_j-w_j)>0 .
+\]
+The boundary term vanishes since $\phi'(w_k)\to0$. The same two events are visible from $J=0,1$.
+\end{proof}
+The joint law at finitely many positive $t$ follows by retaining the same Poisson arrivals on $(0,1]$ and independent Yule processes on their log-size clocks; the finite-error coupling in Proposition~\ref{th:yule} already applies through the largest time. In the multitype all-rare case the same formula applies to the Poisson table $\nu_k$ at $t=1$.
+
+\begin{theorem}
+For fixed marking probability $p>0$ in the neutral pure-birth model and unit clone edge lengths, $F\to1$ almost surely. Both $B_\star$ and $C$ converge in probability and in $L^1$ to
+\[
+ Z_p=\sum_v\;\sum_{\{i,j\}\subset{\rm children}(v)}
+       2P_iP_j\,\frac{4P_iP_j}{(P_i+P_j)^2},
+\]
+where $P_i$ is the limiting frequency of the whole subtree of clone $i$. In the $L^1$ statement code $\bot$ by any number in $[0,1]$. The law of $Z_p$ is equivalent to Lebesgue measure on $(0,1)$ and $\E Z_p$ increases strictly from zero to $2/3$.
+\end{theorem}
+\begin{proof}
+Individual-subtree frequencies are bounded P\'olya-urn martingales. A founder at label $i\ge2$ has limiting subtree mass of law $\mathrm{Beta}(1,i-1)$. By the boundary representation of recursive trees \cite{grubel}, relative child masses at successive vertices are independent uniform stick-breakings (GEM$(0,1)$); edge marks are independent of them. The subtree of a marked individual is exactly its clone subtree.
+
+For two independent uniform cells, the expected number of common individual ancestors is bounded by $\sum_{i\le n}\E[R_i^2/n^2]\le 2(1+1/n)\sum_i1/(i(i+1))$. Their marked depths concentrate about $p\log n$ by the first theorem. Their distance divided by $2p\log n$ tends to one in probability and both suffixes after divergence have marks with probability tending to one. Apply this to three cells to get $K_Z(X,Y)\to2/3$ in $L^1$.
+
+Let $L_m$ be the limiting ordered mass of pairs separated at a pair of sibling clones already born by individual $m$, namely the corresponding partial sum of $2P_iP_j$. Give all $m$ individuals distinct colors and inherit colors from then on. The limiting color weights have the Dirichlet$(1,\ldots,1)$ law conditional on the first $m$ steps. Descendants of two colors already in incomparable clones must split at an old sibling pair. Off-diagonal color second moments are $1/[m(m+1)]$, so $\E L_m$ is at least $(m-1)/(m+1)$ times the incomparable probability for two distinct individuals at $m$. This tends to one. By monotonicity $L_m\uparrow1$ almost surely. Passing first through the finite partial sums and then bounding their tails by the complementary pair mass proves almost-sure convergence of the unweighted ordered incomparable mass to one and its $\beta$-weighted counterpart to $Z_p$. In particular $W\to1/3$ and the kernel mass of comparable pairs vanishes. The actual numerator differs in $L^1$ from $\E[\beta_{XY}\mid T_n]/3$ by at most $\E|K_Z(X,Y)-2/3|/2$. This proves all three convergence assertions.
+
+The full support follows from finite binary skeletons. For $b\in(0,1]$ choose $r$ with $4r(1-r)=b$. For finitely many generations require the first two child fractions at every skeleton node to approximate $r,1-r$, their residual to be below $\delta$, and both edges to be marked. This has positive probability. Two rays avoid residual branches and split in the first $k$ levels except with conditional probability at most $2k\delta+[r^2+(1-r)^2+O(\delta)]^k$. Their score is then arbitrarily close to $b$. Take $k$ large before $\delta$ small. Root-born marked siblings of different positive limiting masses exist almost surely (condition on a finite prefix containing two; the color limits have a density). Hence $0<Z_p<1$ almost surely.
+
+To see absolute continuity, condition on all boundary environments except the first root stick $v$, uniform on $(0,1)$. The two normalized subenvironments yield independent endpoint scores $a,b$ with the law of $Z_p$ by deletion of the first stick. For crossing rays the relative masses at the first marks beyond divergence can be written $vA,(1-v)D$, with positive $A,D$ having conditional law independent of $v$. Within either part all relevant masses are rescaled equally. Thus
+\[
+ Z(v)=v^2a+(1-v)^2b+2v(1-v)
+ \E\left[\frac{4v(1-v)AD}{(vA+(1-v)D)^2}\,\middle|\,\text{environment, cross}\right].
+\]
+This is real analytic in the interior: in a small complex neighborhood the real part of the denominator's linear factor is at least $c(A+D)$, giving a uniform analytic bound. The expectation tends to zero as $v\uparrow1$ by dominated convergence, so the endpoint slope is $2a>0$. The derivative therefore vanishes only at isolated points. Local inversion away from them shows that the pushforward has a density. Conversely a set of positive Lebesgue measure has positive measure in some interior compact interval $I$. With positive probability the independent endpoints bracket $I$, by full support. Local Lipschitz continuity maps null sets to null sets, so the preimage of this part of the set has positive measure. Averaging proves equivalence.
+
+For the mean, sample two independent boundary rays. At their first individual divergence, their two chosen masses $(x,y)$ relative to that node have constant density two on $x,y>0$, $x+y<1$. Indeed a size-biased stick $x$ is uniform, separation has probability $1-x$, and the second size-biased stick in the remainder is uniform after rescaling \cite{pitman}. Successive unsplit nodes renew the environment. Thus $\log(x/y)$ is logistic. Beyond divergence, each ray loses extra log mass before its first mark: it is zero with probability $p$ and otherwise exponential of rate $p$ by summing a geometric number of independent unit exponentials. For two such independent losses the absolute difference has atom $p^2$ at zero and otherwise exponential law of rate $p$. If $\ell(z)=e^z/(1+e^z)^2$ and $G=4(\ell*\ell)$, the local balance averaged over the logistic ratio is $G$ of the extra difference; $G(0)=2/3$ by $4\int_0^1 r(1-r)dr$. Consequently
+\[
+ \E Z_p=p^2(2/3)+(1-p^2)\int_0^\infty pe^{-py}G(y)\,dy .
+\]
+The convolution is strictly decreasing for $y>0$: integrate one logistic density over the centered interval level sets of the other and use strict radial decrease at the two endpoints. The difference tail $(1-p^2)e^{-py}$ decreases strictly in $p$ for $y>0$. Finally $\int_0^\infty G=2$ gives $\E Z_p\sim2p$ as $p\downarrow0$ after $n\to\infty$.
+\end{proof}
